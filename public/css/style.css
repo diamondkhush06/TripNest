@@ -1,0 +1,54 @@
+/* public/css/style.css */
+
+body {
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+  margin-bottom: 1rem;
+}
+
+.nav-link:hover {
+  text-decoration: underline;
+}
+
+footer a:hover {
+  color: #ff5a5f;
+  transition: color 0.2s ease-in-out;
+}
+
+.card-title {
+  font-size: 1.05rem;
+}
+
+.card-img-top {
+  transition: transform 0.3s ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+body.dark-mode {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+
+.dark-mode .navbar,
+.dark-mode .card,
+.dark-mode .dropdown-menu {
+  background-color: #1e1e1e !important;
+  color: #f1f1f1;
+}
+
+.dark-mode .nav-link,
+.dark-mode .navbar-brand {
+  color: #f1f1f1 !important;
+}
+
+.dark-mode .btn-outline-dark {
+  border-color: #f1f1f1;
+  color: #f1f1f1;
+}
+

@@ -1,0 +1,41 @@
+<!-- ✅ Flash Success Message -->
+<% if (typeof success !== 'undefined' && success.length) { %>
+  <div class="d-flex justify-content-center">
+    <div class="alert alert-success alert-dismissible fade show shadow-lg px-4 py-3 rounded-4 fw-medium text-dark-emphasis col-md-8" role="alert"
+         style="background: linear-gradient(90deg, #d4edda, #c3f7c7); animation: fadeInUp 0.6s ease;">
+      <div class="d-flex align-items-center gap-2">
+        <span class="fs-4">✅</span>
+        <div class="flex-grow-1"><%= success[0] %></div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+<% } %>
+
+<!-- ❌ Flash Error Message -->
+<% if (typeof error !== 'undefined' && error.length) { %>
+  <div class="d-flex justify-content-center">
+    <div class="alert alert-danger alert-dismissible fade show shadow-lg px-4 py-3 rounded-4 fw-medium text-dark col-md-8" role="alert"
+         style="background: linear-gradient(90deg, #f8d7da, #f5c6cb); animation: fadeInUp 0.6s ease;">
+      <div class="d-flex align-items-center gap-2">
+        <span class="fs-4">❌</span>
+        <div class="flex-grow-1"><%= error[0] %></div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+<% } %>
+
+<!-- ✅ Shared Animation -->
+<style>
+  @keyframes fadeInUp {
+    from {
+      transform: translateY(12px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+</style>

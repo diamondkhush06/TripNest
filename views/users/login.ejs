@@ -1,0 +1,102 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow rounded-4 border-0">
+        <div class="card-body p-4 p-md-5">
+          <h2 class="text-center mb-4 fw-bold text-primary">🔑 Log In</h2>
+
+          <form action="/login" method="POST" class="needs-validation" novalidate>
+            <!-- Username -->
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input
+                type="text"
+                class="form-control rounded-pill"
+                id="username"
+                name="username"
+                placeholder="Enter your username"
+                required
+              />
+              <div class="valid-feedback">Looks good!</div>
+              <div class="invalid-feedback">Please enter your username.</div>
+            </div>
+
+            <!-- Password with Eye Toggle -->
+            <div class="mb-4">
+              <label for="password" class="form-label">Password</label>
+              <div class="input-group">
+                <input
+                  type="password"
+                  class="form-control rounded-start-pill"
+                  id="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  required
+                />
+                <button
+                  class="btn btn-outline-secondary rounded-end-pill"
+                  type="button"
+                  id="togglePassword"
+                  tabindex="-1"
+                >
+                  <i class="fa-solid fa-eye" id="toggleIcon"></i>
+                </button>
+              </div>
+              <div class="valid-feedback">Secure!</div>
+              <div class="invalid-feedback">Please enter your password.</div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid">
+              <button class="btn btn-primary rounded-pill fw-semibold" type="submit">
+                🔓 Log In
+              </button>
+            </div>
+          </form>
+
+          <!-- Optional: Link to Sign Up -->
+          <div class="text-center mt-3">
+            <p class="text-muted">Don't have an account?
+              <a href="/signup" class="text-decoration-none fw-bold text-primary">Sign Up</a>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Bootstrap Client-side Validation Script -->
+<script>
+  (() => {
+    "use strict";
+    const forms = document.querySelectorAll(".needs-validation");
+
+    Array.from(forms).forEach(form => {
+      form.addEventListener("submit", event => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add("was-validated");
+      }, false);
+    });
+  })();
+</script>
+
+<!-- ✅ Password Eye Toggle Script -->
+<script>
+  const toggleBtn = document.getElementById("togglePassword");
+  const passwordInput = document.getElementById("password");
+  const icon = document.getElementById("toggleIcon");
+
+  toggleBtn.addEventListener("click", () => {
+    const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+    passwordInput.setAttribute("type", type);
+    icon.classList.toggle("fa-eye");
+    icon.classList.toggle("fa-eye-slash");
+  });
+</script>
